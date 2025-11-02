@@ -1,0 +1,13 @@
+from typing import Protocol, Iterable
+from domain.modelos import RegistroPago, Empleado
+
+# ----- PUERTOS (ABSTRACCIONES) -----
+# Principio D: los servicios de alto nivel dependen de abstracciones.
+
+class RepositorioRegistroPago(Protocol):
+    def guardar(self, registro: RegistroPago) -> None: ...
+    def listar_todos(self) -> Iterable[RegistroPago]: ...
+
+class RepositorioEmpleado(Protocol):
+    def guardar(self, empleado: Empleado) -> None: ...
+    def obtener_por_nombre(self, nombre: str) -> Empleado | None: ...
